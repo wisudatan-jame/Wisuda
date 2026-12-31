@@ -107,7 +107,7 @@ const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const KEY = "cwie2569-intl-r1";
-const blank = () => ({name:"", date:today(), signature:"", reasons:true,
+const blank = () => ({name:"", date:today(), signature:"",
   projects:P.map(() => ({scores:Array(6).fill(null), comments:Array(6).fill(""), marks:C.map(c => Array(c.subs.length).fill("")), overall:""}))});
 let S = blank();
 try { const old = JSON.parse(localStorage.getItem(KEY)); if (old && old.projects?.length === P.length) S = old; } catch {}
@@ -201,7 +201,6 @@ function send(){
    <div>ลายเซ็น (เซ็นด้วยเมาส์หรือนิ้ว — ไม่บังคับ)<br><canvas id="sig" width="920" height="280"></canvas><br><button id="clearsig">ล้างลายเซ็น</button></div></div>
   <div class="card"><h2>ส่งผลให้มหาวิทยาลัย</h2>
    <div id="status">${statusHtml(m)}</div>
-   <p><label><input type="checkbox" id="reasons" ${S.reasons?"checked":""}> แนบแผ่น “เหตุผลประกอบ” ในไฟล์ Excel</label></p>
    <p><button class="primary" id="xlsx">① ดาวน์โหลด Excel</button> <button id="mail">② เปิดอีเมลถึงมหาวิทยาลัย</button> <button id="printbtn">พิมพ์ / บันทึกเป็น PDF</button></p>
    <p class="mut">อีเมลแนบไฟล์ให้อัตโนมัติไม่ได้ — กรุณาแนบไฟล์ Excel ที่ดาวน์โหลดแล้วก่อนกดส่ง (ผู้รับ: ${EMAIL})</p></div>
   <div class="card"><h2>สำรอง / ย้ายเครื่อง</h2><button id="backup">สำรองข้อมูล (.json)</button> <label class="btn">นำเข้าข้อมูล<input type="file" id="restore" accept=".json" hidden></label> <button id="reset">ล้างคะแนนทั้งหมด</button></div>`;
@@ -289,7 +288,6 @@ document.addEventListener("input", e => {
   else if (d.overall !== undefined) { S.projects[i].overall = t.value; save(); }
   else if (t.id === "name") { S.name = t.value; save(); $("#status").innerHTML = statusHtml(missing()); }
   else if (t.id === "date") { S.date = t.value; save(); }
-  else if (t.id === "reasons") { S.reasons = t.checked; save(); }
 });
 document.addEventListener("change", e => {
   const d = e.target.dataset;
@@ -336,20 +334,7 @@ async function buildWorkbook(){
   // กรอกลงในไฟล์แบบฟอร์มต้นฉบับของมหาวิทยาลัย
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.load(Uint8Array.from(atob(DATA.formXlsx), c => c.charCodeAt(0)).buffer);
-  const font = {name:"TH Sarabun New", size:14};
-  const thin = {style:"thin"}, border = {top:thin,left:thin,bottom:thin,right:thin};
-  const fill = c => ({type:"pattern", pattern:"solid", fgColor:{argb:c}});
-  const setup = landscape => ({paperSize:9, orientation:landscape?"landscape":"portrait", fitToPage:true, fitToWidth:1, fitToHeight:0, horizontalCentered:true, margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}});
-  const put = (ws, ref, value, o={}) => {
-    const c = ws.getCell(ref); c.value = value;
-    c.font = {...font, ...o.font}; c.alignment = {vertical:"middle", horizontal:o.h || "center", wrapText:true};
-    c.border = border;
-    if (o.fill) c.fill = fill(o.fill);
-    return c;
-  };
-  const box = (ws, range, value, o) => { ws.mergeCells(range); const [a,b] = range.split(":"); put(ws, a, value, o);
-    const A = ws.getCell(a), B = ws.getCell(b);
-    for (let r = A.row; r <= B.row; r++) for (let c = A.col; c <= B.col; c++) ws.getCell(r,c).border = border; };
+  const setup = {paperSize:9, orientation:"portrait", fitToPage:true, fitToWidth:1, fitToHeight:1, horizontalCentered:true, margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}};
 
   const ws = wb.worksheets.find(w => w.getCell("C3").text.trim() === "ข้อที่ 1");
   if (!ws) throw new Error("ไม่พบแผ่นกรอกคะแนนในแบบฟอร์ม");
@@ -368,7 +353,7 @@ async function buildWorkbook(){
   ws.getRow(3).height = 40;
   P.forEach((_,i) => ws.getRow(6+i).height = 100);
   // พิมพ์ฟอร์มพร้อมส่วนลงชื่อให้อยู่ในหน้าเดียว
-  Object.assign(ws.pageSetup, {...setup(false), fitToHeight:1, printArea:"A1:I14"});
+  Object.assign(ws.pageSetup, {...setup, printArea:"A1:I14"});
   if (S.signature) {
     ws.getCell("C12").value = null;
     ws.getRow(12).height = 56;
@@ -377,25 +362,6 @@ async function buildWorkbook(){
   if (S.name.trim()) ws.getCell("C13").value = `(${S.name.trim()})`;
   ws.getCell("C14").value = thaiDate();
 
-  if (S.reasons) {
-    const why = wb.addWorksheet("เหตุผลประกอบ", {pageSetup:setup(true)});
-    why.columns = [8,34,9,9,48,60].map(width => ({width}));
-    const head = ["ข้อ","หัวข้อ","คะแนนเต็ม","คะแนนที่ให้","ผลตรวจหัวข้อย่อย","เหตุผลของกรรมการ"];
-    let n = 1;
-    P.forEach((p,i) => {
-      const s = S.projects[i];
-      box(why, `A${n}:F${n}`, `${i+1}. ${p.title}`, {h:"left", fill:"FFFBD4B4", font:{bold:true}}); why.getRow(n).height = 40; n++;
-      head.forEach((t,k) => put(why, "ABCDEF"[k]+n, t, {fill:"FFE2EFDA", font:{bold:true}})); n++;
-      C.forEach((c,k) => {
-        const marks = c.subs.map((t,j) => s.marks[k][j] ? `[${s.marks[k][j]}] ${t}` : "").filter(Boolean).join("\n");
-        [k+1, c.short, c.max, s.scores[k], marks, s.comments[k]].forEach((v,m) => put(why, "ABCDEF"[m]+n, v, {h:m===1||m>3?"left":"center"}));
-        n++;
-      });
-      box(why, `A${n}:B${n}`, "รวม", {font:{bold:true}}); put(why, "C"+n, 100);
-      put(why, "D"+n, {formula:`SUM(D${n-6}:D${n-1})`, result:total(i)}, {font:{bold:true}});
-      box(why, `E${n}:F${n}`, s.overall ? "ความเห็นรวม: " + s.overall : "", {h:"left"}); n += 2;
-    });
-  }
   return wb;
 }
 async function exportExcel(){
