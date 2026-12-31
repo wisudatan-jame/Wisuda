@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ประเมินผลงาน CWIE ดีเด่น 2569 — ประเภทนานาชาติ</title>
+<style>
+:root{--ink:#1c2430;--mut:#5d6878;--line:#d9dee6;--bg:#f3f5f8;--card:#fff;--pri:#1d4e89;--pri2:#e8f0fa;--ok:#1b7f4b;--warn:#9a5b00;--warnbg:#fff5e0;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Sarabun","TH Sarabun New","Noto Sans Thai","Leelawadee UI",Thonburi,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--pri);color:#fff;padding:10px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header h1{font-size:18px;margin:0}header small{opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);padding:6px 12px;position:sticky;top:0;z-index:5}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+button.primary{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.badge{font-size:12px;border-radius:99px;padding:1px 8px;background:var(--pri2);color:var(--pri);margin-left:6px}
+main{padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 auto 12px;max-width:1100px}
+h2{font-size:19px;margin:0 0 8px}h3{font-size:16px;margin:14px 0 6px}
+.mut{color:var(--mut)}.warn{background:var(--warnbg);border-left:4px solid var(--warn);padding:8px 12px;border-radius:6px;margin:8px 0}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--pri2)}
+td.n,th.n{text-align:center;white-space:nowrap}
+.scroll{overflow-x:auto}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;height:calc(100vh - 130px);min-height:480px}
+.pane{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
+.body{overflow:auto;padding:12px;flex:1}
+.docs{background:#8b929d}.docs img{display:block;margin:0 auto 12px;background:#fff;box-shadow:0 1px 6px #0004;max-width:none}
+.crit{border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.crit>summary{cursor:pointer;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.crit[open]>summary{background:var(--pri2)}
+.crit .in{padding:4px 12px 14px}
+.pts{white-space:nowrap;color:var(--pri)}.pts.empty{color:var(--bad)}
+.sub{display:flex;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding:5px 0;flex-wrap:wrap}
+.sub span{flex:1;min-width:180px}.sub button{padding:2px 9px;font-size:14px}
+.score{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}
+input,textarea{font:inherit;border:1px solid #aeb7c4;border-radius:8px;padding:6px 10px;width:100%}
+input[type=number]{width:96px;font-size:22px;font-weight:700;text-align:center}
+input[type=range]{flex:1;min-width:140px;padding:0;border:0}
+input[type=checkbox]{width:auto}
+.total{font-size:22px;font-weight:700}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.official{background:#f7f8fa;border-radius:8px;padding:8px 12px;white-space:pre-line;font-size:15px}
+canvas{border:1px dashed #8b929d;border-radius:8px;width:100%;max-width:460px;height:140px;touch-action:none;background:#fff}
+.mobile{display:none}
+#print{display:none}
+@media(max-width:850px){
+ .split{display:block;height:auto}.pane{margin-bottom:10px}.docs,.scoring{height:calc(100vh - 170px)}
+ .mobile{display:flex;gap:6px;margin-bottom:8px}.split[data-show=doc] .scoring{display:none}.split[data-show=score] .docs{display:none}
+}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ header,nav,main{display:none!important}body{background:#fff;font-size:12px}
+ #print{display:block}#print th,#print td{border:1px solid #000}#print th{background:none}
+ .sign{margin:36px 0 0 auto;width:330px;text-align:center}.sign img{height:56px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>ประเมินผลงาน CWIE ดีเด่น ปีการศึกษา 2569</h1><small>รอบคัดเลือก · ประเภทที่ 12 นานาชาติ · มทร.ธัญบุรี</small></div>
+ <small id="saved">คะแนนบันทึกอัตโนมัติในเครื่องนี้</small>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="print"></div>
+<script>/*__EXCELJS__*/</script>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const P = DATA.projects;
+const PASS = 60, EMAIL = "coop.rmutt.rt@gmail.com";
+
+// ข้อความ text และ method คัดจากเกณฑ์ฉบับมหาวิทยาลัย, subs คัดจากหัวข้อย่อยในแบบเสนอข้อมูล
+const C = [
+ {short:"ระบบงานและการดูแลนักศึกษา", max:10,
+  text:"โครงงาน/ผลงาน ได้รับการจัดระบบการทำงานที่เหมาะสม จากสถานประกอบการ ทั้งลักษณะงานและระยะเวลา มีการจัดระบบพี่เลี้ยงสอนงาน มีการจัดสวัสดิการและเบี้ยเลี้ยงที่เหมาะสม",
+  method:"พิจารณาจากข้อมูลการตอบประเด็นคำถาม",
+  subs:["มีการจัดระบบการทำงานที่ชัดเจนและเหมาะสม","มีระบบพี่เลี้ยงหรือที่ปรึกษาการทำงานในสถานประกอบการ","มีสวัสดิการหรือเบี้ยเลี้ยงตามความเหมาะสม"]},
+ {short:"กระบวนการทำงานและการประยุกต์ใช้ความรู้", max:10,
+  text:"การดำเนินงานมีความถูกต้อง มีระเบียบแบบแผนและทำให้นักศึกษามีโอกาสได้ประยุกต์ใช้วิชาความรู้/ทักษะตามที่ได้เรียนมา โดยใช้ความรู้ ทักษะในการศึกษากระบวนการ การวิเคราะห์ และการแก้ปัญหา หรือสร้าง แนวทางใหม่ โดยมีการทำข้อตกลงกับหน่วยงานภายนอกที่นักศึกษา ไปปฏิบัติงานเพื่อให้นักศึกษาได้ใช้เวลาส่วนหนึ่งในสถาบันอุดมศึกษา และอีกส่วนหนึ่งในสถานประกอบการของหน่วยงานดังกล่าว",
+  method:"พิจารณาจากข้อมูลการตอบประเด็นคำถาม",
+  subs:["กระบวนการทำงานมีความถูกต้อง เป็นระบบ และมีแบบแผน","นักศึกษาได้ใช้ความรู้และทักษะเชิงวิชาชีพ","แสดงการคิดวิเคราะห์ แก้ปัญหา หรือสร้างแนวทางใหม่อย่างชัดเจน","มีการทำข้อตกลงกับหน่วยงานที่นักศึกษาไปปฏิบัติงาน"]},
+ {short:"ความพึงพอใจของสถานประกอบการ", max:20,
+  text:"สถานประกอบการในต่างประเทศพึงพอใจต่อโครงงาน/ผลงานที่นักศึกษารับผิดชอบ โดยเป็นโครงงานที่นำไปใช้ประโยชน์ได้อย่าง เป็นรูปธรรมในสถานประกอบการ และเป็นที่ยอมรับ โดยมีผลการประเมินความพึงพอใจ",
+  method:"พิจารณาจากข้อมูลการตอบประเด็นคำถาม\nแนบข้อมูล/ผลการประเมินประกอบ",
+  subs:["ผลงานเป็นรูปธรรมและนำไปใช้จริง","มีผลการประเมินความพึงพอใจของสถานประกอบการ","ข้อมูลมีแหล่งที่มาและระยะเวลาที่ชัดเจน"]},
+ {short:"การนำไปใช้ประโยชน์ / คุณสมบัตินักศึกษา", max:20,
+  text:"1. นักศึกษาเป็นผู้มีทักษะวิชาการ วิชาชีพ ปรับตัว ยอมรับ แก้ไขสถานการณ์ และทักษะการวางแผนอย่างเป็นรูปธรรม สามารถนำมาใช้เพื่อให้การดำเนินหลักสูตร CWIE ของสถานประกอบการประสบความสำเร็จ/มีการปรับปรุง อย่างชัดเจน\n2. มีการรายงานผลสะท้อนคิด (Reflection) การปฏิบัติงานต่อคณาจารย์/คณะกรรมการฯ ของคณะ เพื่อนำมาเป็นข้อมูลในการพัฒนาต่อไป",
+  method:"พิจารณาจากข้อมูลการตอบประเด็นคำถาม มุ่งเน้นประเมินคุณสมบัติเฉพาะตัวนักศึกษาเช่น\n1. หลักการทำงานของบุคคลที่มีความรู้ ความสามารถต่างกัน (Inter-disciplinary Team)\n2. การเป็นผู้มีแก่นชีวิตที่สร้างสรรค์ (Creative Spirit)\n3. การทำงานเป็นทีม (Teamwork) เป็นต้น",
+  subs:["ทักษะวิชาการ วิชาชีพ การปรับตัว แก้สถานการณ์ และวางแผน ทำให้งานสำเร็จ/ปรับปรุงชัดเจน","มีรายงานผลสะท้อนคิด (Reflection) ต่อคณาจารย์/คณะกรรมการ","การทำงานร่วมกับผู้ที่ต่างความรู้ความสามารถ ความคิดสร้างสรรค์ และการทำงานเป็นทีม"]},
+ {short:"การถ่ายทอดประสบการณ์/องค์ความรู้", max:30,
+  text:"นักศึกษามีความพร้อม และผลงานในการถ่ายทอดประสบการณ์/นวัตกรรม ที่เกี่ยวข้องกับการดำเนินงานหลักสูตร CWIE โดยมีการประเมินผลความพึงพอใจ",
+  method:"พิจารณาจากข้อมูลการตอบประเด็นคำถาม มุ่งเน้นความต้องการและความพึงพอใจของสถานประกอบการต่อทักษะขีดความสามารถของนักศึกษา (Competency) 3 ด้าน คือ\n1. ความคิดสร้างสรรค์ (Creative Thinking)\n2. การเผชิญและแก้ปัญหา (Problem Solving)\n3. การทำงานร่วมกับผู้อื่นได้ (Collaborative Network)",
+  subs:["ความพร้อมและผลงานในการถ่ายทอดประสบการณ์/องค์ความรู้/นวัตกรรม","มีผลการประเมินความพึงพอใจของสถานประกอบการ","ความคิดสร้างสรรค์ (Creative Thinking)","การเผชิญและแก้ปัญหา (Problem Solving)","การทำงานร่วมกับผู้อื่น (Collaborative Network)"]},
+ {short:"ทักษะภาษาต่างประเทศ", max:10,
+  text:"ทักษะการใช้ภาษาต่างประเทศ", method:"พิจารณาจากข้อมูลการตอบประเด็นคำถาม",
+  subs:["มีการใช้ภาษาต่างประเทศในสถานประกอบการ","สามารถสื่อสารได้อย่างมีประสิทธิภาพ"]}
+];
+const LEVELS = [["ดีมาก",1],["ดี",.8],["พอใช้",.6],["ควรปรับปรุง",.4]];
+const MARKS = ["ชัดเจน","บางส่วน","ไม่พบ"];
+const MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const KEY = "cwie2569-intl-r1";
+const blank = () => ({name:"", date:today(), signature:"", reasons:true,
+  projects:P.map(() => ({scores:Array(6).fill(null), comments:Array(6).fill(""), marks:C.map(c => Array(c.subs.length).fill("")), overall:""}))});
+let S = blank();
+try { const old = JSON.parse(localStorage.getItem(KEY)); if (old && old.projects?.length === P.length) S = old; } catch {}
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(S)); $("#saved").textContent = "บันทึกแล้ว " + new Date().toLocaleTimeString("th-TH"); }
+  catch { $("#saved").textContent = "⚠ เบราว์เซอร์ไม่ให้บันทึก — กด “สำรองข้อมูล” ก่อนปิด"; }
+}
+let view = "home", lang = "th", zoom = 100, openCrit = 0, mobile = "doc";
+
+const filled = i => S.projects[i].scores.filter(v => v !== null).length;
+const total = i => S.projects[i].scores.reduce((a,v) => a + (v ?? 0), 0);
+const allDone = () => P.every((_,i) => filled(i) === 6);
+function ranks(){ return P.map((_,i) => filled(i) === 6 ? 1 + P.filter((__,j) => filled(j) === 6 && total(j) > total(i)).length : null); }
+
+function nav(){
+  const tabs = [["home","ภาพรวม"],...P.map((p,i) => ["p"+i, `ผลงาน ${i+1}<span class="badge">${filled(i)===6 ? total(i)+" คะแนน" : filled(i)+"/6"}</span>`]),["criteria","เกณฑ์ต้นฉบับ"],["send","สรุปและส่งผล"]];
+  $("#nav").innerHTML = tabs.map(([v,t]) => `<button data-view="${v}" class="${view===v?"on":""}">${t}</button>`).join("");
+}
+function go(v){ view = v; openCrit = 0; lang = "th"; render(); scrollTo(0,0); }
+
+function summaryTable(){
+  const r = ranks();
+  return `<div class="scroll"><table><tr><th>ผลงาน</th>${C.map((c,i)=>`<th class="n" title="${esc(c.short)}">ข้อ ${i+1}<br><small>${c.max}</small></th>`).join("")}<th class="n">รวม<br><small>100</small></th><th class="n">อันดับ</th></tr>
+  ${P.map((p,i)=>`<tr><td><a href="#" data-view="p${i}">${i+1}. ${esc(p.short)}</a></td>${S.projects[i].scores.map(v=>`<td class="n">${v ?? "–"}</td>`).join("")}
+  <td class="n"><b class="${filled(i)===6 ? (total(i)>PASS?"ok":"bad") : ""}">${total(i)}</b></td><td class="n">${r[i] ?? "–"}</td></tr>`).join("")}</table></div>`;
+}
+
+function home(){
+  return `<div class="card"><h2>เริ่มประเมิน</h2>
+  <ol><li>เปิดแท็บ “ผลงาน” — เอกสารต้นฉบับอยู่ด้านซ้าย ช่องให้คะแนนอยู่ด้านขวา เลือกหัวข้อแล้วเอกสารจะเลื่อนไปหน้านั้น</li>
+  <li>อ่านเกณฑ์ ตรวจหัวข้อย่อย ใส่คะแนนและเหตุผล</li><li>แท็บ “สรุปและส่งผล” — ลงชื่อ แล้วดาวน์โหลด Excel ส่งมหาวิทยาลัย</li></ol>
+  <div class="warn"><b>กำหนดส่ง:</b> ฟอร์มระบุ “ภายในวันที่ 7 มกราคม 2569” ซึ่งขัดกับช่วงฝึกงาน (ก.ค.–พ.ย. 2569) น่าจะหมายถึง <b>7 มกราคม 2570</b> โปรดยืนยันกับสำนักสหกิจศึกษา · ส่งที่ ${EMAIL}</div>
+  <p><b>การตัดสิน:</b> ผลงานที่ผ่านต้องมีคะแนนรวมเฉลี่ยของกรรมการทุกท่าน <b>มากกว่า ${PASS} คะแนนขึ้นไป</b> และคัดเลือก 6 ผลงานแรกที่คะแนนสูงสุด (คะแนนของท่านคนเดียวจึงยังไม่ใช่ผลตัดสิน)</p></div>
+  <div class="card"><h2>คะแนนของท่าน</h2>${summaryTable()}</div>
+  <div class="card"><h2>ข้อมูลผลงาน</h2>${P.map((p,i)=>`<h3>${i+1}. ${esc(p.title)}</h3><div class="mut">${esc(p.titleEn)}</div>
+  <div>นักศึกษา: ${esc(p.students)}<br>${esc(p.program)} · ${esc(p.company)}<br>ระยะเวลา: ${esc(p.period)}</div><p><button data-view="p${i}">เปิดประเมินผลงานนี้ →</button></p>`).join("")}</div>`;
+}
+
+function critBody(i,k){
+  const c = C[k], s = S.projects[i], v = s.scores[k], note = P[i].notes[k];
+  return `<div class="official">${esc(c.text)}</div>
+  <h3>วิธีพิจารณา (ตามเกณฑ์)</h3><div class="official">${esc(c.method)}</div>
+  <h3>จุดที่พบในเอกสาร <small class="mut">(ผู้ช่วยสรุป โปรดตรวจกับต้นฉบับ ไม่มีผลต่อคะแนน)</small></h3>
+  <ul>${note.found.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+  ${note.check.length ? `<div class="warn"><b>ควรตรวจ</b><ul>${note.check.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+  <h3>ตรวจตามหัวข้อย่อย</h3>${c.subs.map((t,j)=>`<div class="sub"><span>${esc(t)}</span><div>${MARKS.map(m=>`<button data-mark="${k},${j},${m}" class="${s.marks[k][j]===m?"on":""}">${m}</button>`).join(" ")}</div></div>`).join("")}
+  <h3>คะแนน (เต็ม ${c.max})</h3>
+  <div class="score"><input type="number" data-score="${k}" min="0" max="${c.max}" step="0.5" value="${v ?? ""}" aria-label="คะแนนข้อ ${k+1}">
+  <input type="range" data-range="${k}" min="0" max="${c.max}" step="0.5" value="${v ?? 0}" aria-label="เลื่อนคะแนนข้อ ${k+1}"></div>
+  <div>${LEVELS.map(([n,f])=>`<button data-level="${k},${c.max*f}">${n} ${c.max*f}</button>`).join(" ")}</div>
+  <small class="mut">ระดับ ดีมาก/ดี/พอใช้ เป็นตัวช่วยกดคะแนนเร็ว ไม่ใช่เกณฑ์ของมหาวิทยาลัย</small>
+  <h3>เหตุผลประกอบคะแนน</h3><textarea rows="3" data-comment="${k}" placeholder="เช่น จุดเด่น หลักฐานที่พบ สิ่งที่ยังขาด">${esc(s.comments[k])}</textarea>
+  <p><button data-compose="${k}">เติมจากหัวข้อย่อยที่ตรวจ</button> ${k<5 ? `<button class="on" data-next="${k+1}">ข้อถัดไป →</button>` : i<P.length-1 ? `<button class="on" data-view="p${i+1}">ผลงานถัดไป →</button>` : `<button class="on" data-view="send">สรุปและส่งผล →</button>`}</p>`;
+}
+
+function project(i){
+  const p = P[i], s = S.projects[i];
+  return `<div class="mobile"><button data-mobile="doc" class="${mobile==="doc"?"on":""}">📄 เอกสาร</button><button data-mobile="score" class="${mobile==="score"?"on":""}">✏️ ให้คะแนน</button></div>
+  <div class="split" data-show="${mobile}">
+   <section class="pane docs" style="background:#fff"><div class="bar">
+     <button data-lang="th" class="${lang==="th"?"on":""}">ฉบับไทย</button><button data-lang="en" class="${lang==="en"?"on":""}">English</button>
+     <button data-page="0">หน้าปก</button>${C.map((_,k)=>`<button data-page="${k+1}">${k+1}</button>`).join("")}
+     <button data-zoom="-20" aria-label="ย่อ">−</button><button data-zoom="20" aria-label="ขยาย">＋</button>
+     <button data-pdf="${i}">บันทึก PDF ต้นฉบับ</button></div>
+    <div class="body" id="docbody" style="background:#8b929d">${p.docs[lang].pages.map((src,n)=>`<img src="${src}" style="width:${zoom}%" id="pg${n}" alt="${esc(p.short)} หน้า ${n+1}">`).join("")}</div></section>
+   <section class="pane scoring"><div class="bar" style="justify-content:space-between"><b>${i+1}. ${esc(p.short)}</b><span class="total" id="total">${total(i)} / 100</span></div>
+    <div class="body" id="scorebody">
+     <details><summary><b>คุณสมบัติตามเงื่อนไข (หมายเหตุ 1–6)</b></summary><table>${p.eligibility.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="n">${esc(c)}</td></tr>`).join("")}</table></details><br>
+     ${C.map((c,k)=>`<details class="crit" data-crit="${k}" ${k===openCrit?"open":""}><summary><span>ข้อ ${k+1} ${esc(c.short)}</span><span class="pts ${s.scores[k]===null?"empty":""}" id="pts${k}">${s.scores[k] ?? "ยังไม่ให้"} / ${c.max}</span></summary><div class="in">${critBody(i,k)}</div></details>`).join("")}
+     <h3>ความเห็นรวมต่อผลงาน</h3><textarea rows="3" data-overall>${esc(s.overall)}</textarea>
+    </div></section></div>`;
+}
+
+function criteria(){
+  return `<div class="card"><h2>เกณฑ์และฟอร์มต้นฉบับ</h2><p><button data-pdf="criteria">บันทึก PDF เกณฑ์</button> <button data-pdf="form">บันทึก PDF ฟอร์มคะแนน</button></p>
+  ${[...DATA.criteriaDoc.pages, ...DATA.formDoc.pages].map((src,n)=>`<img src="${src}" style="width:100%;border:1px solid var(--line);margin-bottom:10px" alt="เอกสารต้นฉบับ หน้า ${n+1}">`).join("")}</div>`;
+}
+
+function missing(){
+  const m = [];
+  P.forEach((p,i) => { const k = S.projects[i].scores.map((v,k)=>v===null?k+1:null).filter(Boolean); if (k.length) m.push(`ผลงาน ${i+1} ข้อ ${k.join(", ")}`); });
+  if (!S.name.trim()) m.push("ชื่อ-สกุลกรรมการ");
+  return m;
+}
+function send(){
+  const m = missing();
+  return `<div class="card"><h2>สรุปคะแนน</h2>${summaryTable()}</div>
+  <div class="card"><h2>ลงชื่อกรรมการ</h2>
+   <p><label>ชื่อ-สกุล (บรรจง)<input id="name" value="${esc(S.name)}" placeholder="เช่น นายสมชาย …" autocomplete="name"></label></p>
+   <p><label>วันที่<input type="date" id="date" value="${esc(S.date)}" style="width:auto;display:block"></label></p>
+   <div>ลายเซ็น (เซ็นด้วยเมาส์หรือนิ้ว — ไม่บังคับ)<br><canvas id="sig" width="920" height="280"></canvas><br><button id="clearsig">ล้างลายเซ็น</button></div></div>
+  <div class="card"><h2>ส่งผลให้มหาวิทยาลัย</h2>
+   <div id="status">${statusHtml(m)}</div>
+   <p><label><input type="checkbox" id="reasons" ${S.reasons?"checked":""}> แนบแผ่น “เหตุผลประกอบ” ในไฟล์ Excel</label></p>
+   <p><button class="primary" id="xlsx">① ดาวน์โหลด Excel</button> <button id="mail">② เปิดอีเมลถึงมหาวิทยาลัย</button> <button id="printbtn">พิมพ์ / บันทึกเป็น PDF</button></p>
+   <p class="mut">อีเมลแนบไฟล์ให้อัตโนมัติไม่ได้ — กรุณาแนบไฟล์ Excel ที่ดาวน์โหลดแล้วก่อนกดส่ง (ผู้รับ: ${EMAIL})</p></div>
+  <div class="card"><h2>สำรอง / ย้ายเครื่อง</h2><button id="backup">สำรองข้อมูล (.json)</button> <label class="btn">นำเข้าข้อมูล<input type="file" id="restore" accept=".json" hidden></label> <button id="reset">ล้างคะแนนทั้งหมด</button></div>`;
+}
+const statusHtml = m => m.length ? `<div class="warn"><b>ยังกรอกไม่ครบ:</b> ${esc(m.join(" · "))}</div>` : `<p class="ok"><b>✓ กรอกครบแล้ว พร้อมส่ง</b></p>`;
+
+function render(){
+  nav();
+  $("#main").innerHTML = view === "home" ? home() : view === "criteria" ? criteria() : view === "send" ? send() : project(+view.slice(1));
+  if (view === "send") signaturePad();
+}
+function showPage(n){
+  const box = $("#docbody"), img = $("#pg"+n);
+  if (box && img) box.scrollTo({top: img.offsetTop - box.offsetTop - 8, behavior:"smooth"});
+}
+
+function setScore(k, raw, from){
+  const i = +view.slice(1), max = C[k].max;
+  let v = raw === "" ? null : Math.round(Math.min(max, Math.max(0, Number(raw))) * 2) / 2;
+  if (Number.isNaN(v)) v = null;
+  S.projects[i].scores[k] = v; save(); nav();
+  const num = $(`[data-score="${k}"]`), range = $(`[data-range="${k}"]`);
+  if (from !== "number") num.value = v ?? "";
+  if (from !== "range") range.value = v ?? 0;
+  $("#pts"+k).textContent = `${v ?? "ยังไม่ให้"} / ${max}`;
+  $("#pts"+k).classList.toggle("empty", v === null);
+  $("#total").textContent = `${total(i)} / 100`;
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a[data-view],summary");
+  if (!t) return;
+  const d = t.dataset, i = +view.slice(1);
+  if (d.view) { e.preventDefault(); go(d.view); }
+  else if (d.lang) {
+    const box = $("#docbody"), ratio = box.scrollTop / box.scrollHeight, sc = $("#scorebody").scrollTop;
+    lang = d.lang; render(); $("#scorebody").scrollTop = sc;
+    requestAnimationFrame(() => { const b = $("#docbody"); b.scrollTop = ratio * b.scrollHeight; });
+  }
+  else if (d.page !== undefined) showPage(+d.page);
+  else if (d.zoom) { zoom = Math.min(260, Math.max(40, zoom + +d.zoom)); document.querySelectorAll("#docbody img").forEach(x => x.style.width = zoom+"%"); }
+  else if (d.mobile) { mobile = d.mobile; render(); if (mobile === "doc") showPage(openCrit+1); }
+  else if (d.pdf !== undefined) {
+    const doc = d.pdf === "criteria" ? DATA.criteriaDoc : d.pdf === "form" ? DATA.formDoc : P[+d.pdf].docs[lang];
+    const bytes = Uint8Array.from(atob(doc.pdf), c => c.charCodeAt(0));
+    download(new Blob([bytes], {type:"application/pdf"}), d.pdf === "criteria" ? "เกณฑ์.pdf" : d.pdf === "form" ? "ฟอร์มคะแนน.pdf" : `ผลงาน${+d.pdf+1}_${lang}.pdf`);
+  }
+  else if (t.tagName === "SUMMARY" && t.parentElement.dataset.crit !== undefined) {
+    const k = +t.parentElement.dataset.crit;
+    if (!t.parentElement.open) { openCrit = k; showPage(k+1); }
+  }
+  else if (d.next) {
+    openCrit = +d.next;
+    document.querySelectorAll(".crit").forEach(x => x.open = +x.dataset.crit === openCrit);
+    showPage(openCrit+1); const box = $("#scorebody"); box.scrollTop += $(`[data-crit="${openCrit}"]`).getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
+  }
+  else if (d.mark) {
+    const [k,j,m] = d.mark.split(","), marks = S.projects[i].marks[+k];
+    marks[+j] = marks[+j] === m ? "" : m; save();
+    t.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.mark.endsWith(","+marks[+j])));
+  }
+  else if (d.level) { const [k,v] = d.level.split(","); setScore(+k, v); }
+  else if (d.compose) {
+    const k = +d.compose, s = S.projects[i];
+    const text = MARKS.map(m => { const l = C[k].subs.filter((_,j) => s.marks[k][j] === m); return l.length ? `${m}: ${l.join("; ")}` : ""; }).filter(Boolean).join("\n");
+    if (!text) return alert("กรุณาเลือก ชัดเจน / บางส่วน / ไม่พบ ในหัวข้อย่อยก่อน");
+    s.comments[k] = s.comments[k] ? s.comments[k] + "\n" + text : text;
+    $(`[data-comment="${k}"]`).value = s.comments[k]; save();
+  }
+  else if (t.id === "clearsig") { S.signature = ""; save(); render(); }
+  else if (t.id === "xlsx") exportExcel();
+  else if (t.id === "mail") {
+    const body = `เรียน สำนักสหกิจศึกษา\n\nขอส่งผลการให้คะแนน CWIE ดีเด่น ปีการศึกษา 2569 (รอบคัดเลือก) ประเภทนานาชาติ ตามไฟล์แนบ\n\nขอแสดงความนับถือ\n${S.name}`;
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("ส่งผลคะแนน CWIE ดีเด่น 2569 ประเภทนานาชาติ - " + S.name)}&body=${encodeURIComponent(body)}`;
+  }
+  else if (t.id === "printbtn") { if (confirmIncomplete()) print(); }
+  else if (t.id === "backup") download(new Blob([JSON.stringify(S)], {type:"application/json"}), "CWIE2569_สำรองคะแนน.json");
+  else if (t.id === "reset") { if (confirm("ล้างคะแนน ความเห็น และลายเซ็นทั้งหมด?")) { S = blank(); save(); render(); } }
+});
+document.addEventListener("input", e => {
+  const t = e.target, d = t.dataset, i = +view.slice(1);
+  if (d.score !== undefined) setScore(+d.score, t.value, "number");
+  else if (d.range !== undefined) setScore(+d.range, t.value, "range");
+  else if (d.comment !== undefined) { S.projects[i].comments[+d.comment] = t.value; save(); }
+  else if (d.overall !== undefined) { S.projects[i].overall = t.value; save(); }
+  else if (t.id === "name") { S.name = t.value; save(); $("#status").innerHTML = statusHtml(missing()); }
+  else if (t.id === "date") { S.date = t.value; save(); }
+  else if (t.id === "reasons") { S.reasons = t.checked; save(); }
+});
+document.addEventListener("change", e => {
+  const d = e.target.dataset;
+  // แสดงค่าที่ปรับให้อยู่ในช่วงคะแนนแล้ว
+  if (d.score !== undefined) e.target.value = S.projects[+view.slice(1)].scores[+d.score] ?? "";
+  if (e.target.id !== "restore" || !e.target.files[0]) return;
+  e.target.files[0].text().then(x => {
+    const o = JSON.parse(x);
+    const okay = o.projects?.length === P.length && o.projects.every(p => p.scores?.length === 6 && p.scores.every((v,k) => v === null || (typeof v === "number" && v >= 0 && v <= C[k].max)) && p.comments?.length === 6 && p.marks?.length === 6);
+    if (!okay || (o.signature && !/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(o.signature))) throw new Error();
+    S = {...blank(), ...o}; save(); render();
+  }).catch(() => alert("ไฟล์สำรองไม่ถูกต้อง"));
+});
+
+function signaturePad(){
+  const cv = $("#sig"), ctx = cv.getContext("2d");
+  if (S.signature) { const img = new Image(); img.onload = () => ctx.drawImage(img,0,0); img.src = S.signature; }
+  ctx.lineWidth = 4; ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = "#0b2a6b";
+  let down = false;
+  const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX-r.left)*cv.width/r.width, (e.clientY-r.top)*cv.height/r.height]; };
+  cv.onpointerdown = e => { down = true; cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(...at(e)); };
+  cv.onpointermove = e => { if (down) { ctx.lineTo(...at(e)); ctx.stroke(); } };
+  cv.onpointerup = cv.onpointercancel = () => { if (down) { down = false; S.signature = cv.toDataURL("image/png"); save(); } };
+}
+
+function download(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function confirmIncomplete(){
+  const m = missing();
+  return !m.length || confirm("ยังกรอกไม่ครบ:\n" + m.join("\n") + "\n\nต้องการออกเอกสารฉบับร่างหรือไม่?");
+}
+function thaiDate(){
+  const [y,m,d] = (S.date || "").split("-").map(Number);
+  return y ? `วันที่ ${d} เดือน ${MONTHS[m-1]} พ.ศ. ${y+543}` : "วันที่........เดือน................พ.ศ.........";
+}
+const TITLE = "ฟอร์มกรอกคะแนน สำหรับงานประกวด CWIE ดีเด่น ประจำปีการศึกษา 2569 (รอบคัดเลือก)";
+const CATEGORY = "โครงงาน /ผลการปฏิบัติงานของนักศึกษา CWIE ด้านนานาชาติ";
+const rowName = p => `${p.title}\n(${p.titleEn})`;
+
+async function buildWorkbook(){
+  const wb = new ExcelJS.Workbook();
+  const font = {name:"TH Sarabun New", size:14};
+  const thin = {style:"thin"}, border = {top:thin,left:thin,bottom:thin,right:thin};
+  const fill = c => ({type:"pattern", pattern:"solid", fgColor:{argb:c}});
+  const setup = landscape => ({paperSize:9, orientation:landscape?"landscape":"portrait", fitToPage:true, fitToWidth:1, fitToHeight:0, horizontalCentered:true, margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}});
+  const put = (ws, ref, value, o={}) => {
+    const c = ws.getCell(ref); c.value = value;
+    c.font = {...font, ...o.font}; c.alignment = {vertical:"middle", horizontal:o.h || "center", wrapText:o.wrap !== false};
+    if (o.border !== false) c.border = border;
+    if (o.fill) c.fill = fill(o.fill);
+    return c;
+  };
+  const box = (ws, range, value, o) => { ws.mergeCells(range); const [a,b] = range.split(":"); put(ws, a, value, o);
+    const A = ws.getCell(a), B = ws.getCell(b);
+    for (let r = A.row; r <= B.row; r++) for (let c = A.col; c <= B.col; c++) { const x = ws.getCell(r,c); if (o?.border !== false) x.border = border; } };
+
+  const ws = wb.addWorksheet("ฟอร์มคะแนน", {pageSetup:setup(false)});
+  ws.columns = [6,56,7,7,7,7,7,7,9].map(width => ({width}));
+  box(ws, "A1:I1", TITLE, {border:false, font:{bold:true, size:16}});
+  box(ws, "A2:A4", "ลำดับ", {fill:"FFE2EFDA", font:{bold:true}});
+  box(ws, "B2:B3", "ประเภทการประกวดแข่งขัน", {fill:"FFE2EFDA", font:{bold:true}});
+  box(ws, "C2:I2", "คะแนนผลงาน", {fill:"FFE2EFDA", font:{bold:true}});
+  ["ข้อที่ 1","ข้อที่ 2","ข้อที่ 3","ข้อที่ 4","ข้อที่ 5","ข้อที่ 6","รวมคะแนน"].forEach((t,n) => put(ws, "CDEFGHI"[n]+"3", t, {fill:"FFE2EFDA", font:{bold:true}}));
+  box(ws, "B4:B5", CATEGORY, {fill:"FFFBD4B4", font:{bold:true}});
+  ws.unMergeCells("A2:A4"); box(ws, "A2:A3", "ลำดับ", {fill:"FFE2EFDA", font:{bold:true}}); box(ws, "A4:A5", "", {fill:"FFFBD4B4"});
+  box(ws, "C4:H4", "คะแนนเต็ม", {fill:"FFFBD4B4"});
+  C.forEach((c,k) => put(ws, "CDEFGH"[k]+"5", c.max, {fill:"FFFBD4B4"}));
+  box(ws, "I4:I5", 100, {fill:"FFFBD4B4", font:{bold:true}});
+  ws.getRow(3).height = 40;
+  P.forEach((p,i) => {
+    const r = 6+i, s = S.projects[i];
+    put(ws, "A"+r, i+1); put(ws, "B"+r, rowName(p), {h:"left"});
+    s.scores.forEach((v,k) => { put(ws, "CDEFGH"[k]+r, v).dataValidation = {type:"decimal", operator:"between", allowBlank:true, formulae:[0, C[k].max], showErrorMessage:true, error:`คะแนนเต็ม ${C[k].max}`}; });
+    put(ws, "I"+r, {formula:`SUM(C${r}:H${r})`, result:total(i)}, {fill:"FFE2EFDA", font:{bold:true}});
+    ws.getRow(r).height = 96;
+  });
+  let r = 6 + P.length + 3;
+  const line = (label, value, height) => {
+    ws.getCell("B"+r).value = label; ws.getCell("B"+r).font = font; ws.getCell("B"+r).alignment = {horizontal:"right", vertical:"bottom"};
+    ws.mergeCells(`C${r}:I${r}`); put(ws, "C"+r, value, {border:false}); ws.getRow(r).height = height; r++;
+  };
+  const sigRow = r;
+  line("ลายมือชื่อกรรมการผู้ให้คะแนน", S.signature ? "" : "....................................................", S.signature ? 56 : 30);
+  if (S.signature) ws.addImage(wb.addImage({base64:S.signature, extension:"png"}), {tl:{col:3, row:sigRow-1}, ext:{width:220, height:67}});
+  line("ชื่อ-สกุล (บรรจง)", `(${S.name.trim() || "...................................................."})`, 26);
+  line("", thaiDate(), 26);
+
+  const info = wb.addWorksheet("คำชี้แจง", {pageSetup:setup(false)});
+  info.columns = [{width:110}];
+  ["คำชี้แจงการพิจารณาให้คะแนน การประกวดแข่งขัน CWIE ดีเด่น ประจำปีการศึกษา 2569",
+   "1. ผลงานที่จะผ่านเกณฑ์การเกณฑ์คัดเลือก ต้องมีคะแนนรวมเฉลี่ยของคณะกรรมการทุกท่าน มากกว่า 60 คะแนนขึ้นไป",
+   "2. การพิจารณาให้คะแนน เป็นการให้คะแนนเพื่อคัดเลือก 6 ผลงานแรก ที่มีคะแนนสูงสุด โดยอ้างอิงเกณฑ์คะแนนตามข้อ 1.",
+   `3. ส่งไฟล์ที่กรอกคะแนนแล้ว กลับมายังสำนักสหกิจศึกษา ทางอีเมล์ ${EMAIL} ภายในวันที่ 7 มกราคม 2569`
+  ].forEach((t,n) => put(info, "A"+(n+1), t, {h:"left", border:false, font:{bold:n===0}}));
+
+  if (S.reasons) {
+    const why = wb.addWorksheet("เหตุผลประกอบ", {pageSetup:setup(true)});
+    why.columns = [8,34,9,9,48,60].map(width => ({width}));
+    const head = ["ข้อ","หัวข้อ","คะแนนเต็ม","คะแนนที่ให้","ผลตรวจหัวข้อย่อย","เหตุผลของกรรมการ"];
+    let n = 1;
+    P.forEach((p,i) => {
+      const s = S.projects[i];
+      box(why, `A${n}:F${n}`, `${i+1}. ${p.title}`, {h:"left", fill:"FFFBD4B4", font:{bold:true}}); why.getRow(n).height = 40; n++;
+      head.forEach((t,k) => put(why, "ABCDEF"[k]+n, t, {fill:"FFE2EFDA", font:{bold:true}})); n++;
+      C.forEach((c,k) => {
+        const marks = c.subs.map((t,j) => s.marks[k][j] ? `[${s.marks[k][j]}] ${t}` : "").filter(Boolean).join("\n");
+        [k+1, c.short, c.max, s.scores[k], marks, s.comments[k]].forEach((v,m) => put(why, "ABCDEF"[m]+n, v, {h:m===1||m>3?"left":"center"}));
+        n++;
+      });
+      box(why, `A${n}:B${n}`, "รวม", {font:{bold:true}}); put(why, "C"+n, 100);
+      put(why, "D"+n, {formula:`SUM(D${n-6}:D${n-1})`, result:total(i)}, {font:{bold:true}});
+      box(why, `E${n}:F${n}`, s.overall ? "ความเห็นรวม: " + s.overall : "", {h:"left"}); n += 2;
+    });
+  }
+  return wb;
+}
+async function exportExcel(){
+  if (!confirmIncomplete()) return;
+  const buf = await (await buildWorkbook()).xlsx.writeBuffer();
+  const who = S.name.trim().replace(/[\\/:*?"<>|\s]+/g, "_") || "กรรมการ";
+  download(new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),
+    `${missing().length ? "ร่าง_" : ""}CWIE2569_คะแนนรอบคัดเลือก_นานาชาติ_${who}.xlsx`);
+}
+
+addEventListener("beforeprint", () => {
+  $("#print").innerHTML = `<h3 style="text-align:center">${TITLE}</h3><table>
+  <tr><th rowspan="2">ลำดับ</th><th rowspan="2">${esc(CATEGORY)}</th>${C.map((_,k)=>`<th class="n">ข้อที่ ${k+1}</th>`).join("")}<th class="n">รวม</th></tr>
+  <tr>${C.map(c=>`<th class="n">${c.max}</th>`).join("")}<th class="n">100</th></tr>
+  ${P.map((p,i)=>`<tr><td class="n">${i+1}</td><td style="white-space:pre-line">${esc(rowName(p))}</td>${S.projects[i].scores.map(v=>`<td class="n">${v ?? ""}</td>`).join("")}<td class="n"><b>${total(i)}</b></td></tr>`).join("")}</table>
+  <div class="sign">ลายมือชื่อกรรมการผู้ให้คะแนน<br>${S.signature ? `<img src="${S.signature}" alt="ลายเซ็น">` : "<br>........................................"}<br>(${esc(S.name || "........................................")})<br>${thaiDate()}</div>`;
+});
+render();
+</script>
+</body>
+</html>
