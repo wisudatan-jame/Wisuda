@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ประเมินผลงาน CWIE ดีเด่น 2569 — ประเภทนานาชาติ</title>
+<meta name="claude:search" content="แบบประเมินให้คะแนนผลงานนักศึกษาตามเกณฑ์ อ่านเอกสารต้นฉบับคู่กับช่องให้คะแนน สรุปคะแนน และส่งออกเป็น Excel. A Thai scoring and judging sheet with a document viewer and spreadsheet export.">
 <style>
 :root{--ink:#1c2430;--mut:#5d6878;--line:#d9dee6;--bg:#f3f5f8;--card:#fff;--pri:#1d4e89;--pri2:#e8f0fa;--ok:#1b7f4b;--warn:#9a5b00;--warnbg:#fff5e0;--bad:#b3261e}
 *{box-sizing:border-box}
@@ -44,6 +45,7 @@ input[type=checkbox]{width:auto}
 .official{background:#f7f8fa;border-radius:8px;padding:8px 12px;white-space:pre-line;font-size:15px}
 canvas{border:1px dashed #8b929d;border-radius:8px;width:100%;max-width:460px;height:140px;touch-action:none;background:#fff}
 .mobile{display:none}
+dialog{border:1px solid var(--line);border-radius:12px;max-width:min(90vw,420px)}
 #print{display:none}
 @media(max-width:850px){
  .split{display:block;height:auto}.pane{margin-bottom:10px}.docs,.scoring{height:calc(100vh - 170px)}
@@ -65,7 +67,8 @@ canvas{border:1px dashed #8b929d;border-radius:8px;width:100%;max-width:460px;he
 <nav id="nav"></nav>
 <main id="main"></main>
 <div id="print"></div>
-<script>/*__EXCELJS__*/</script>
+<dialog id="dlg"><p style="white-space:pre-line"></p><button id="dno">ยกเลิก</button> <button id="dyes" class="on">ตกลง</button></dialog>
+__EXCELJS_TAG__
 <script type="application/json" id="data">__DATA__</script>
 <script>
 "use strict";
@@ -171,7 +174,7 @@ function project(i){
      <button data-lang="th" class="${lang==="th"?"on":""}">ฉบับไทย</button><button data-lang="en" class="${lang==="en"?"on":""}">English</button>
      <button data-page="0">หน้าปก</button>${C.map((_,k)=>`<button data-page="${k+1}">${k+1}</button>`).join("")}
      <button data-zoom="-20" aria-label="ย่อ">−</button><button data-zoom="20" aria-label="ขยาย">＋</button>
-     <button data-pdf="${i}">บันทึก PDF ต้นฉบับ</button></div>
+     ${p.docs.th.pdf ? `<button data-pdf="${i}">บันทึก PDF ต้นฉบับ</button>` : ""}</div>
     <div class="body" id="docbody" style="background:#8b929d">${p.docs[lang].pages.map((src,n)=>`<img src="${src}" style="width:${zoom}%" id="pg${n}" alt="${esc(p.short)} หน้า ${n+1}">`).join("")}</div></section>
    <section class="pane scoring"><div class="bar" style="justify-content:space-between"><b>${i+1}. ${esc(p.short)}</b><span class="total" id="total">${total(i)} / 100</span></div>
     <div class="body" id="scorebody">
@@ -182,7 +185,7 @@ function project(i){
 }
 
 function criteria(){
-  return `<div class="card"><h2>เกณฑ์และฟอร์มต้นฉบับ</h2><p><button data-pdf="criteria">บันทึก PDF เกณฑ์</button> <button data-pdf="form">บันทึก PDF ฟอร์มคะแนน</button></p>
+  return `<div class="card"><h2>เกณฑ์และฟอร์มต้นฉบับ</h2>${DATA.criteriaDoc.pdf ? `<p><button data-pdf="criteria">บันทึก PDF เกณฑ์</button> <button data-pdf="form">บันทึก PDF ฟอร์มคะแนน</button></p>` : ""}
   ${[...DATA.criteriaDoc.pages, ...DATA.formDoc.pages].map((src,n)=>`<img src="${src}" style="width:100%;border:1px solid var(--line);margin-bottom:10px" alt="เอกสารต้นฉบับ หน้า ${n+1}">`).join("")}</div>`;
 }
 
@@ -202,7 +205,7 @@ function send(){
   <div class="card"><h2>ส่งผลให้มหาวิทยาลัย</h2>
    <div id="status">${statusHtml(m)}</div>
    <p><label><input type="checkbox" id="reasons" ${S.reasons?"checked":""}> แนบแผ่น “เหตุผลประกอบ” ในไฟล์ Excel</label></p>
-   <p><button class="primary" id="xlsx">① ดาวน์โหลด Excel</button> <button id="mail">② เปิดอีเมลถึงมหาวิทยาลัย</button> <button id="printbtn">พิมพ์ / บันทึกเป็น PDF</button></p>
+   <p><button class="primary" id="xlsx">① ดาวน์โหลด Excel</button> <button id="mail">② เปิดอีเมลถึงมหาวิทยาลัย</button> ${WEB ? "" : `<button id="printbtn">พิมพ์ / บันทึกเป็น PDF</button>`}</p>
    <p class="mut">อีเมลแนบไฟล์ให้อัตโนมัติไม่ได้ — กรุณาแนบไฟล์ Excel ที่ดาวน์โหลดแล้วก่อนกดส่ง (ผู้รับ: ${EMAIL})</p></div>
   <div class="card"><h2>สำรอง / ย้ายเครื่อง</h2><button id="backup">สำรองข้อมูล (.json)</button> <label class="btn">นำเข้าข้อมูล<input type="file" id="restore" accept=".json" hidden></label> <button id="reset">ล้างคะแนนทั้งหมด</button></div>`;
 }
@@ -267,7 +270,7 @@ document.addEventListener("click", e => {
   else if (d.compose) {
     const k = +d.compose, s = S.projects[i];
     const text = MARKS.map(m => { const l = C[k].subs.filter((_,j) => s.marks[k][j] === m); return l.length ? `${m}: ${l.join("; ")}` : ""; }).filter(Boolean).join("\n");
-    if (!text) return alert("กรุณาเลือก ชัดเจน / บางส่วน / ไม่พบ ในหัวข้อย่อยก่อน");
+    if (!text) return ask("กรุณาเลือก ชัดเจน / บางส่วน / ไม่พบ ในหัวข้อย่อยก่อน");
     s.comments[k] = s.comments[k] ? s.comments[k] + "\n" + text : text;
     $(`[data-comment="${k}"]`).value = s.comments[k]; save();
   }
@@ -277,9 +280,9 @@ document.addEventListener("click", e => {
     const body = `เรียน สำนักสหกิจศึกษา\n\nขอส่งผลการให้คะแนน CWIE ดีเด่น ปีการศึกษา 2569 (รอบคัดเลือก) ประเภทนานาชาติ ตามไฟล์แนบ\n\nขอแสดงความนับถือ\n${S.name}`;
     location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("ส่งผลคะแนน CWIE ดีเด่น 2569 ประเภทนานาชาติ - " + S.name)}&body=${encodeURIComponent(body)}`;
   }
-  else if (t.id === "printbtn") { if (confirmIncomplete()) print(); }
+  else if (t.id === "printbtn") { Promise.resolve(confirmIncomplete()).then(ok => ok && print()); }
   else if (t.id === "backup") download(new Blob([JSON.stringify(S)], {type:"application/json"}), "CWIE2569_สำรองคะแนน.json");
-  else if (t.id === "reset") { if (confirm("ล้างคะแนน ความเห็น และลายเซ็นทั้งหมด?")) { S = blank(); save(); render(); } }
+  else if (t.id === "reset") ask("ล้างคะแนน ความเห็น และลายเซ็นทั้งหมด?", true).then(ok => { if (ok) { S = blank(); save(); render(); } });
 });
 document.addEventListener("input", e => {
   const t = e.target, d = t.dataset, i = +view.slice(1);
@@ -301,7 +304,7 @@ document.addEventListener("change", e => {
     const okay = o.projects?.length === P.length && o.projects.every(p => p.scores?.length === 6 && p.scores.every((v,k) => v === null || (typeof v === "number" && v >= 0 && v <= C[k].max)) && p.comments?.length === 6 && p.marks?.length === 6);
     if (!okay || (o.signature && !/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(o.signature))) throw new Error();
     S = {...blank(), ...o}; save(); render();
-  }).catch(() => alert("ไฟล์สำรองไม่ถูกต้อง"));
+  }).catch(() => ask("ไฟล์สำรองไม่ถูกต้อง"));
 });
 
 function signaturePad(){
@@ -315,14 +318,33 @@ function signaturePad(){
   cv.onpointerup = cv.onpointercancel = () => { if (down) { down = false; S.signature = cv.toDataURL("image/png"); save(); } };
 }
 
-function download(blob, name){
+const WEB = !!window.claude;
+function ask(message, yesNo){
+  const d = $("#dlg");
+  $("p", d).textContent = message; $("#dno").hidden = !yesNo;
+  d.showModal();
+  return new Promise(done => {
+    $("#dyes").onclick = () => { d.close(); done(true); };
+    $("#dno").onclick = () => { d.close(); done(false); };
+    d.oncancel = () => done(false);
+  });
+}
+async function download(blob, name){
+  if (WEB) {
+    try {
+      const files = await claude.use("downloads");
+      if (!files) return ask("บัญชีหรืออุปกรณ์นี้ดาวน์โหลดจากหน้าเว็บไม่ได้\nกรุณาใช้ไฟล์ HTML บนคอมพิวเตอร์ หรือติดต่อผู้ส่งลิงก์");
+      await files.save({filename:name, data:blob});
+    } catch (e) { if (e.code !== "declined") ask("ดาวน์โหลดไม่สำเร็จ กรุณาลองอีกครั้ง (" + (e.code || e.message) + ")"); }
+    return;
+  }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 function confirmIncomplete(){
   const m = missing();
-  return !m.length || confirm("ยังกรอกไม่ครบ:\n" + m.join("\n") + "\n\nต้องการออกเอกสารฉบับร่างหรือไม่?");
+  return !m.length || ask("ยังกรอกไม่ครบ:\n" + m.join("\n") + "\n\nต้องการออกเอกสารฉบับร่างหรือไม่?", true);
 }
 function thaiDate(){
   const [y,m,d] = (S.date || "").split("-").map(Number);
@@ -399,7 +421,7 @@ async function buildWorkbook(){
   return wb;
 }
 async function exportExcel(){
-  if (!confirmIncomplete()) return;
+  if (!await confirmIncomplete()) return;
   const buf = await (await buildWorkbook()).xlsx.writeBuffer();
   const who = S.name.trim().replace(/[\\/:*?"<>|\s]+/g, "_") || "กรรมการ";
   download(new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),
