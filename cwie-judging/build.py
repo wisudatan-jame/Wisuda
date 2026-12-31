@@ -29,6 +29,7 @@ def main():
         project["docs"] = {lang: document(src, name) for lang, name in project.pop("files").items()}
     data["criteriaDoc"] = document(src, data.pop("criteriaFile"))
     data["formDoc"] = document(src, data.pop("formFile"))
+    data["formXlsx"] = base64.b64encode((src / data.pop("formXlsxFile")).read_bytes()).decode()
 
     template = (pathlib.Path(__file__).parent / "template.html").read_text(encoding="utf-8")
     library = exceljs.read_text(encoding="utf-8").replace("</script", "<\\/script")
