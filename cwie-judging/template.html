@@ -358,6 +358,7 @@ async function buildWorkbook(){
     S.projects[i].scores.forEach((v,k) => {
       const c = ws.getCell("CDEFGH"[k]+r);
       c.value = v;
+      c.font = {...c.font, size:14};
       c.dataValidation = {type:"decimal", operator:"between", allowBlank:true, formulae:[0, C[k].max], showErrorMessage:true, error:`คะแนนเต็ม ${C[k].max}`};
     });
     ws.getCell("I"+r).value = {formula:`SUM(C${r}:H${r})`, result:total(i)};
@@ -366,6 +367,8 @@ async function buildWorkbook(){
   // ต้นฉบับตั้งแถวเตี้ยจนชื่อผลงานถูกตัด จึงขยายความสูงแถว
   ws.getRow(3).height = 40;
   P.forEach((_,i) => ws.getRow(6+i).height = 100);
+  // พิมพ์ฟอร์มพร้อมส่วนลงชื่อให้อยู่ในหน้าเดียว
+  Object.assign(ws.pageSetup, {...setup(false), fitToHeight:1, printArea:"A1:I14"});
   if (S.signature) {
     ws.getCell("C12").value = null;
     ws.getRow(12).height = 56;
